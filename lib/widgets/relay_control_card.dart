@@ -98,14 +98,14 @@ class RelayControlCard extends StatelessWidget {
                 ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
               ),
               // Total Counter Seluruh Log
-              Text(
-                'Total Data: ${state.relayLogs.length}',
-                style: const TextStyle(
-                  color: Color(0xFF00BCD4),
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-              ),
+              // Text(
+              //   'Total Data: ${state.relayLogs.length}',
+              //   style: const TextStyle(
+              //     color: Color(0xFF00BCD4),
+              //     fontWeight: FontWeight.bold,
+              //     fontSize: 12,
+              //   ),
+              // ),
             ],
           ),
           const SizedBox(height: 4),
@@ -173,6 +173,14 @@ class RelayControlCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
+                            // 'Counter: $logCount/50',
+                            '',
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.white38,
+                            ),
+                          ),
+                          Text(
                             relay.name,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(fontWeight: FontWeight.w600),
@@ -191,7 +199,8 @@ class RelayControlCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Counter: $logCount/50',
+                            // 'Counter: $logCount/50',
+                            '',
                             style: const TextStyle(
                               fontSize: 10,
                               color: Colors.white38,
@@ -217,31 +226,31 @@ class RelayControlCard extends StatelessWidget {
 
           const SizedBox(height: 24),
           // TOMBOL SHARE CSV
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: ElevatedButton.icon(
-              icon: const Icon(Icons.ios_share, size: 18),
-              label: const Text(
-                'Share CSV Data Pengujian',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color.fromARGB(
-                  255,
-                  0,
-                  188,
-                  212,
-                ).withValues(alpha: 0.2),
-                foregroundColor: const Color.fromARGB(255, 0, 188, 212),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                elevation: 0,
-              ),
-              onPressed: () => _exportCSV(context),
-            ),
-          ),
+          // SizedBox(
+          //   width: double.infinity,
+          //   height: 48,
+          //   child: ElevatedButton.icon(
+          //     icon: const Icon(Icons.ios_share, size: 18),
+          //     label: const Text(
+          //       'Share CSV Data Pengujian',
+          //       style: TextStyle(fontWeight: FontWeight.bold),
+          //     ),
+          //     style: ElevatedButton.styleFrom(
+          //       backgroundColor: const Color.fromARGB(
+          //         255,
+          //         0,
+          //         188,
+          //         212,
+          //       ).withValues(alpha: 0.2),
+          //       foregroundColor: const Color.fromARGB(255, 0, 188, 212),
+          //       shape: RoundedRectangleBorder(
+          //         borderRadius: BorderRadius.circular(12),
+          //       ),
+          //       elevation: 0,
+          //     ),
+          //     onPressed: () => _exportCSV(context),
+          //   ),
+          // ),
         ],
       ),
     );

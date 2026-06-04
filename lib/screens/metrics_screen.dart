@@ -5,18 +5,18 @@ class MetricsScreen extends StatelessWidget {
   const MetricsScreen({
     super.key,
     required this.state,
-    required this.onRefresh, // <--- TERIMA DARI NAVIGASI
+    required this.onRefresh,
   });
 
   final BmsState state;
-  final Future<void> Function() onRefresh; // <--- DEKLARASI FUNGSI
+  final Future<void> Function() onRefresh;
 
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
       color: const Color(0xFF00BCD4),
       backgroundColor: const Color(0xFF1A1A1A),
-      onRefresh: onRefresh, // <--- PANGGIL SAAT DITARIK
+      onRefresh: onRefresh,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
@@ -25,20 +25,14 @@ class MetricsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header dengan indikator status Online/Offline MQTT
             _SectionHeader(
               title: 'Electrical Metrics',
               subtitle: 'Real-time power and battery monitoring',
               status: state.bmsStatus,
             ),
             const SizedBox(height: 16),
-
-            // Kartu Utama (Total Voltage, Current, Power, Temps, Capacity)
             _TotalVoltageCard(state: state),
-
             const SizedBox(height: 16),
-
-            // Grid Cell Voltages (4x2)
             _SmallGridCard(
               title: 'Cell Voltages',
               values: state.cellVoltages,
@@ -47,13 +41,13 @@ class MetricsScreen extends StatelessWidget {
               color: const Color(0xFF00BCD4),
             ),
             const SizedBox(height: 16),
-            _SmallGridCard(
-              title: 'Wire Resistance',
-              values: state.wireRes,
-              unit: 'mΩ',
-              decimal: 3,
-              color: Colors.orangeAccent,
-            ),
+            // _SmallGridCard(
+            //   title: 'Wire Resistance',
+            //   values: state.wireRes,
+            //   unit: 'mΩ',
+            //   decimal: 3,
+            //   color: Colors.orangeAccent,
+            // ),
           ],
         ),
       ),
@@ -101,7 +95,6 @@ class _SectionHeader extends StatelessWidget {
             ],
           ),
         ),
-        // Indikator Status MQTT
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
@@ -166,26 +159,66 @@ class _TotalVoltageCard extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Total Voltage',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: Colors.white70),
+              // Bagian SOC Circular
+              Row(
+                children: [
+                  SizedBox(
+                    width: 70,
+                    height: 70,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CircularProgressIndicator(
+                          value: state.socEKF / 100, // Nilai 0.0 sampai 1.0
+                          strokeWidth: 8,
+                          backgroundColor: Colors.white.withValues(alpha: 0.05),
+                          color: const Color(0xFF00BCD4),
+                          strokeCap: StrokeCap.round,
+                        ),
+                        Center(
+                          child: Text(
+                            '${state.socEKF.toStringAsFixed(0)}%',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                              color: Color(0xFF00BCD4),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 40),
+                  // Bagian Total Voltage
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Total Voltage',
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleSmall?.copyWith(color: Colors.white54),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${state.totalVoltage.toStringAsFixed(2)} V',
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                              letterSpacing: 0.5,
+                            ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
               _StatusIndicator(state: state),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            '${state.totalVoltage.toStringAsFixed(2)} V',
-            style: Theme.of(context).textTheme.displaySmall?.copyWith(
-              fontSize: 36,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
           Row(
             children: [
               Expanded(

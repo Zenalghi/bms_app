@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/bms_state.dart';
-import 'analytics_screen.dart';
+import 'DB_screen.dart';
 import 'control_screen.dart';
 import 'metrics_screen.dart';
 import 'bms_control_screen.dart';
@@ -14,7 +14,7 @@ class MainNavigation extends StatefulWidget {
     required this.onBmsSwitchToggle,
     required this.onBmsNumberSubmit,
     required this.onRefresh,
-    required this.onOledPageChange, // <--- TERIMA DARI MAIN
+    required this.onOledPageChange,
   });
 
   final Stream<BmsState> stateStream;
@@ -22,8 +22,7 @@ class MainNavigation extends StatefulWidget {
   final void Function(String switchName, bool value) onBmsSwitchToggle;
   final void Function(String settingName, String value) onBmsNumberSubmit;
   final Future<void> Function() onRefresh;
-  final void Function(String pagePayload)
-  onOledPageChange; // <--- DEKLARASI FUNGSI OLED
+  final void Function(String pagePayload) onOledPageChange;
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
@@ -31,6 +30,19 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
+  late PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: _selectedIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   // --- FUNGSI UNTUK MENAMPILKAN POPUP OLED ---
   void _showOledPopup(BuildContext context) {
@@ -47,7 +59,7 @@ class _MainNavigationState extends State<MainNavigation> {
     showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1A1A1A),
-      isScrollControlled: true, // Agar layout menyesuaikan isi
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -147,7 +159,6 @@ class _MainNavigationState extends State<MainNavigation> {
         final state = snapshot.data ?? BmsState.initial();
 
         return Scaffold(
-          // --- TAMBAHKAN APPBAR DI SINI ---
           appBar: AppBar(
             title: const Text(
               'BMS MONITOR & Relay Control',
@@ -158,7 +169,6 @@ class _MainNavigationState extends State<MainNavigation> {
               ),
             ),
             actions: [
-              // TOMBOL REMOTE OLED DI POJOK KANAN ATAS
               IconButton(
                 icon: const Icon(
                   Icons.cast_connected,
@@ -171,8 +181,13 @@ class _MainNavigationState extends State<MainNavigation> {
             ],
           ),
           body: SafeArea(
-            child: IndexedStack(
-              index: _selectedIndex,
+            child: PageView(
+              controller: _pageController,
+              onPageChanged: (index) {
+                setState(() {
+                  _selectedIndex = index;
+                });
+              },
               children: [
                 MetricsScreen(state: state, onRefresh: widget.onRefresh),
                 BmsControlScreen(
@@ -181,7 +196,7 @@ class _MainNavigationState extends State<MainNavigation> {
                   onBmsNumberSubmit: widget.onBmsNumberSubmit,
                   onRefresh: widget.onRefresh,
                 ),
-                AnalyticsScreen(),
+                DbScreen(),
                 ControlScreen(
                   state: state,
                   onRelayToggle: widget.onRelayToggle,
@@ -192,8 +207,11 @@ class _MainNavigationState extends State<MainNavigation> {
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _selectedIndex,
-            onDestinationSelected: (index) =>
-                setState(() => _selectedIndex = index),
+            onDestinationSelected: (index) {
+              setState(() => _selectedIndex = index);
+              // MENGGUNAKAN JUMPTOPAGE AGAR PINDAH SECARA INSTAN TANPA LEWAT HALAMAN TENGAH
+              _pageController.jumpToPage(index);
+            },
             height: 72,
             destinations: const [
               NavigationDestination(
