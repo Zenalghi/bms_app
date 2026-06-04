@@ -60,7 +60,7 @@ class _RealtimeTab extends StatelessWidget {
         }
 
         final items = [
-          _DataPoint("SOC (EKF)", "${data.socEKF.toStringAsFixed(1)}%"),
+          _DataPoint("SOC", "${data.socEKF.toStringAsFixed(1)}%"),
           _DataPoint("Voltage", "${data.voltage.toStringAsFixed(2)}V"),
           _DataPoint("Current", "${data.current.toStringAsFixed(2)}A"),
           _DataPoint("Power", "${data.power.toStringAsFixed(1)}W"),
@@ -319,7 +319,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                   ),
                   children: [
                     _buildChartCard(
-                      'SOC (EKF) %',
+                      'SOC %',
                       _socSpots,
                       Colors.tealAccent,
                       0,

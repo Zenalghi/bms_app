@@ -20,7 +20,7 @@ class RelayControlCard extends StatelessWidget {
     if (state.relayLogs.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Belum ada data pengujian untuk diekspor.'),
+          content: Text('No test data to export yet.'),
         ),
       );
       return;
@@ -49,7 +49,7 @@ class RelayControlCard extends StatelessWidget {
       // 4. Buka menu Share (WhatsApp, Email, dll)
       await Share.shareXFiles([
         XFile(file.path),
-      ], text: 'Data Pengujian Kecepatan Respons Relay (Skripsi)');
+      ], text: 'Relay Response Time Test Data (Thesis)');
     } catch (e) {
       ScaffoldMessenger.of(
         context,
@@ -110,7 +110,7 @@ class RelayControlCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Tekan switch untuk menguji Response Time aktuator.',
+            'Press the switch to test actuator Response Time.',
             style: Theme.of(
               context,
             ).textTheme.bodySmall?.copyWith(color: Colors.white54),

@@ -98,21 +98,21 @@ class BmsControlScreen extends StatelessWidget {
                       color: Colors.white70,
                     ),
                   ),
-                  const Divider(color: Colors.white10, height: 30),
+                  const Divider(color: Colors.white10, height: 40),
                   _BmsSwitchRow(
                     label: 'Charge Switch',
                     isActive: state.isCharging,
                     color: Colors.green,
                     onChanged: (v) => onBmsSwitchToggle('charge', v),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 40),
                   _BmsSwitchRow(
                     label: 'Discharge Switch',
                     isActive: state.isDischarging,
                     color: Colors.orange,
                     onChanged: (v) => onBmsSwitchToggle('discharge', v),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 40),
                   _BmsSwitchRow(
                     label: 'Balance Switch',
                     isActive: state.isBalancing,
@@ -125,52 +125,52 @@ class BmsControlScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // SETTINGS CARD
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1A),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Hardware Settings',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white70,
-                    ),
-                  ),
-                  const Divider(color: Colors.white10, height: 30),
-                  _BmsNumberRow(
-                    context: context,
-                    label: 'Cell Count',
-                    value: state.cellCountSetting.toString(),
-                    unit: 'S',
-                    topicKey: 'cell_count_setting',
-                    onSubmit: onBmsNumberSubmit,
-                  ),
-                  const Divider(color: Colors.white10, height: 24),
-                  _BmsNumberRow(
-                    context: context,
-                    label: 'Capacity',
-                    value: state.capacitySetting.toStringAsFixed(1),
-                    unit: 'Ah',
-                    topicKey: 'capacity_setting',
-                    onSubmit: onBmsNumberSubmit,
-                  ),
-                  const Divider(color: Colors.white10, height: 24),
-                  _BmsNumberRow(
-                    context: context,
-                    label: 'Bal. Trigger',
-                    value: state.balanceTrigV.toStringAsFixed(3),
-                    unit: 'V',
-                    topicKey: 'balance_trig_v',
-                    onSubmit: onBmsNumberSubmit,
-                  ),
-                ],
-              ),
-            ),
+            // Container(
+            //   padding: const EdgeInsets.all(16),
+            //   decoration: BoxDecoration(
+            //     color: const Color(0xFF1A1A1A),
+            //     borderRadius: BorderRadius.circular(20),
+            //   ),
+            //   child: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       const Text(
+            //         'Hardware Settings',
+            //         style: TextStyle(
+            //           fontWeight: FontWeight.bold,
+            //           color: Colors.white70,
+            //         ),
+            //       ),
+            //       const Divider(color: Colors.white10, height: 30),
+            //       _BmsNumberRow(
+            //         context: context,
+            //         label: 'Cell Count',
+            //         value: state.cellCountSetting.toString(),
+            //         unit: 'S',
+            //         topicKey: 'cell_count_setting',
+            //         onSubmit: onBmsNumberSubmit,
+            //       ),
+            //       const Divider(color: Colors.white10, height: 24),
+            //       _BmsNumberRow(
+            //         context: context,
+            //         label: 'Capacity',
+            //         value: state.capacitySetting.toStringAsFixed(1),
+            //         unit: 'Ah',
+            //         topicKey: 'capacity_setting',
+            //         onSubmit: onBmsNumberSubmit,
+            //       ),
+            //       const Divider(color: Colors.white10, height: 24),
+            //       _BmsNumberRow(
+            //         context: context,
+            //         label: 'Bal. Trigger',
+            //         value: state.balanceTrigV.toStringAsFixed(3),
+            //         unit: 'V',
+            //         topicKey: 'balance_trig_v',
+            //         onSubmit: onBmsNumberSubmit,
+            //       ),
+            //     ],
+            //   ),
+            // ),
           ],
         ),
       ),

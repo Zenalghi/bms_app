@@ -53,7 +53,7 @@ class _MainNavigationState extends State<MainNavigation> {
       'Network & System',
       'CELL VOLTAGES',
       'WIRE RESISTOR',
-      'PERFORMA SISTEM',
+      'SYSTEM PERFORMANCE',
     ];
 
     showModalBottomSheet(
@@ -227,7 +227,7 @@ class _MainNavigationState extends State<MainNavigation> {
               NavigationDestination(
                 icon: Icon(Icons.analytics_outlined),
                 selectedIcon: Icon(Icons.analytics),
-                label: 'Data Cloud',
+                label: 'Cloud Data',
               ),
               NavigationDestination(
                 icon: Icon(Icons.settings_remote_outlined),
