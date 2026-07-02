@@ -429,7 +429,7 @@ class _HistoryTabState extends State<_HistoryTab> {
                       reservedSize: 40,
                       getTitlesWidget: (value, meta) {
                         return Text(
-                          value.toStringAsFixed(1),
+                          value.toStringAsFixed(2),
                           style: const TextStyle(
                             color: Colors.white54,
                             fontSize: 10,

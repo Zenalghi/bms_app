@@ -179,7 +179,7 @@ class _TotalVoltageCard extends StatelessWidget {
                         ),
                         Center(
                           child: Text(
-                            '${state.socEKF.toStringAsFixed(0)}%',
+                            '${state.socEKF.toStringAsFixed(1)}%',
                             style: const TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 16,

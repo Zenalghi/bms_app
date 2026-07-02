@@ -128,6 +128,7 @@ class MqttService {
       // Parsing Data Main
       else if (topic.contains('data/main')) {
         currentState = currentState.copyWith(
+          socEKF: currentState.socEKF, // Tetap gunakan socEKF dari Firebase agar tidak tertimpa 0 dari MQTT
           totalVoltage: (data['voltage'] ?? 0).toDouble(),
           current: (data['current'] ?? 0).toDouble(),
           power: (data['power'] ?? 0).toDouble(),

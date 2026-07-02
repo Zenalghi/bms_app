@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:firebase_database/firebase_database.dart';
 
 import 'models/bms_state.dart';
+import 'models/firebase_state.dart';
 import 'screens/main_navigation.dart';
 import 'services/mqtt_service.dart';
 
@@ -25,6 +27,7 @@ class _MyAppState extends State<MyApp> {
   late final StreamController<BmsState> _controller;
   late MqttService _mqttService;
   BmsState _state = BmsState.initial();
+  StreamSubscription<DatabaseEvent>? _firebaseSubscription;
 
   @override
   void initState() {
@@ -40,10 +43,34 @@ class _MyAppState extends State<MyApp> {
       },
     );
     _mqttService.connect();
+
+    // Listen to Firebase Realtime Database and merge updates into BmsState
+    _firebaseSubscription = FirebaseDatabase.instance.ref('bms_realtime').onValue.listen((event) {
+      if (event.snapshot.value != null) {
+        final rawData = Map<dynamic, dynamic>.from(event.snapshot.value as Map);
+        final firebaseData = FirebaseBmsData.fromMap(rawData);
+        
+        setState(() {
+          _state = _state.copyWith(
+            socEKF: firebaseData.socEKF,
+            socCC: firebaseData.socCC,
+            totalVoltage: firebaseData.voltage,
+            current: firebaseData.current,
+            power: firebaseData.power,
+            tempMos: firebaseData.mosTemp,
+            batTemp1: firebaseData.batTemp1,
+            batTemp2: firebaseData.batTemp2,
+          );
+        });
+        _mqttService.currentState = _state;
+        _controller.add(_state);
+      }
+    });
   }
 
   @override
   void dispose() {
+    _firebaseSubscription?.cancel();
     _mqttService.client.disconnect();
     _controller.close();
     super.dispose();
