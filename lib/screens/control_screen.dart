@@ -17,12 +17,14 @@ class ControlScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // RefreshIndicator membungkus layout untuk memberi fitur tarik-ke-bawah (Pull-to-Refresh)
+    // Saat ditarik, akan memanggil onRefresh yang kemudian akan trigger fungsi reconnect MQTT
     return RefreshIndicator(
       color: const Color(0xFF00BCD4),
       backgroundColor: const Color(0xFF1A1A1A),
       onRefresh: onRefresh, // <--- PANGGIL SAAT DITARIK
       child: SingleChildScrollView(
-        // Wajib menggunakan AlwaysScrollableScrollPhysics agar bisa ditarik
+        // Wajib menggunakan AlwaysScrollableScrollPhysics agar list bisa ditarik meskipun isi layarnya tidak sampai bawah
         physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
         ),

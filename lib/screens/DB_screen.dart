@@ -45,8 +45,11 @@ class _RealtimeTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Referensi ke path 'bms_realtime' di Firebase Database
     final databaseRef = FirebaseDatabase.instance.ref('bms_realtime');
 
+    // StreamBuilder ini akan otomatis memuat ulang UI di tab Realtime ketika ada
+    // perubahan data yang masuk ke node 'bms_realtime' di Firebase.
     return StreamBuilder<DatabaseEvent>(
       stream: databaseRef.onValue,
       builder: (context, snapshot) {
@@ -168,15 +171,19 @@ class _HistoryTabState extends State<_HistoryTab> {
     _fetchHistoryData();
   }
 
+  // Fungsi ini mengambil data histori dari Firebase secara asynchronous
+  // Data disimpan per-hari dengan format key tanggal (yyyy-MM-dd) di bawah node 'bms_history'
   Future<void> _fetchHistoryData() async {
-    setState(() => _isLoading = true);
+    setState(() => _isLoading = true); // Tampilkan indikator loading
 
+    // Tentukan berapa hari ke belakang yang akan diambil berdasarkan periode yang dipilih
     int daysToFetch = _selectedPeriod == 'Today'
         ? 1
         : (_selectedPeriod == '7 Days' ? 7 : 30);
     DateTime now = DateTime.now();
 
     List<Future<DataSnapshot>> futures = [];
+    // Looping untuk membuat query pengambilan data masing-masing hari secara bersamaan (parallel)
     for (int i = 0; i < daysToFetch; i++) {
       DateTime date = now.subtract(Duration(days: i));
       String dateStr = DateFormat('yyyy-MM-dd').format(date);
@@ -216,6 +223,7 @@ class _HistoryTabState extends State<_HistoryTab> {
         }
       }
 
+      // Urutkan data berdasarkan sumbu X (waktu absolut) dari terlama ke terbaru
       allData.sort((a, b) => a['x'].compareTo(b['x']));
 
       _socSpots = [];
@@ -223,6 +231,7 @@ class _HistoryTabState extends State<_HistoryTab> {
       _currentSpots = [];
       _powerSpots = [];
 
+      // Konversi data mentah menjadi FlSpot (format titik kordinat grafik di pustaka fl_chart)
       for (var d in allData) {
         _socSpots.add(FlSpot(d['x'], d['soc']));
         _voltageSpots.add(FlSpot(d['x'], d['voltage']));

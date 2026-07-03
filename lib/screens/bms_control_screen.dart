@@ -17,10 +17,11 @@ class BmsControlScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 1. Bungkus dengan RefreshIndicator
+    // 1. RefreshIndicator membungkus seluruh layar.
+    // Jika layar ditarik ke bawah oleh pengguna, maka fungsi onRefresh (reconnect MQTT) akan dipanggil.
     return RefreshIndicator(
-      color: const Color(0xFF00BCD4),
-      backgroundColor: const Color(0xFF1A1A1A),
+      color: const Color(0xFF00BCD4), // Warna indikator loading putar
+      backgroundColor: const Color(0xFF1A1A1A), // Latar belakang indikator
       onRefresh: onRefresh, // Panggil fungsi saat layar ditarik
       child: SingleChildScrollView(
         // 2. Ubah physics agar selalu bisa di-scroll / ditarik ke bawah
@@ -42,23 +43,27 @@ class BmsControlScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // BMS STATUS PILL
+            // --- BMS STATUS PILL (Pil Status) ---
+            // Bagian ini menggambar sebuah "pil" atau kotak melengkung yang menandakan status alat
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8), // Padding dalam
               decoration: BoxDecoration(
+                // Jika statusnya 'online', warnai hijau transparan. Kalau offline, merah transparan.
                 color: state.bmsStatus == 'online'
                     ? Colors.green.withValues(alpha: 0.2)
                     : Colors.red.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
+                  // Garis tepi menyesuaikan warna status
                   color: state.bmsStatus == 'online'
                       ? Colors.green
                       : Colors.red,
                 ),
               ),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: MainAxisSize.min, // Lebar kotak sekecil isinya saja
                 children: [
+                  // Icon sinyal wifi
                   Icon(
                     Icons.wifi,
                     color: state.bmsStatus == 'online'
@@ -81,12 +86,13 @@ class BmsControlScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // SWITCHES CARD
+            // --- SWITCHES CARD (Kartu Kumpulan Saklar) ---
+            // Ini adalah kotak besar yang menampung tombol-tombol saklar untuk fitur internal BMS
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1A),
-                borderRadius: BorderRadius.circular(20),
+                color: const Color(0xFF1A1A1A), // Warna kotak gelap
+                borderRadius: BorderRadius.circular(20), // Sudut bulat
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,14 +104,20 @@ class BmsControlScreen extends StatelessWidget {
                       color: Colors.white70,
                     ),
                   ),
-                  const Divider(color: Colors.white10, height: 40),
+                  const Divider(color: Colors.white10, height: 40), // Garis pembatas tipis
+                  
+                  // Memanggil widget cetakan buatan sendiri (_BmsSwitchRow)
+                  // Saklar 1: Charge (Isi Daya)
                   _BmsSwitchRow(
                     label: 'Charge Switch',
-                    isActive: state.isCharging,
-                    color: Colors.green,
-                    onChanged: (v) => onBmsSwitchToggle('charge', v),
+                    isActive: state.isCharging, // Status saat ini menyala/mati
+                    color: Colors.green, // Warna saklar kalau menyala
+                    // Kalau saklar digeser pengguna, panggil fungsi onBmsSwitchToggle dengan membawa nama 'charge'
+                    onChanged: (v) => onBmsSwitchToggle('charge', v), 
                   ),
                   const SizedBox(height: 40),
+                  
+                  // Saklar 2: Discharge (Kuras Daya)
                   _BmsSwitchRow(
                     label: 'Discharge Switch',
                     isActive: state.isDischarging,
@@ -113,6 +125,8 @@ class BmsControlScreen extends StatelessWidget {
                     onChanged: (v) => onBmsSwitchToggle('discharge', v),
                   ),
                   const SizedBox(height: 40),
+                  
+                  // Saklar 3: Balance (Penyeimbang Baterai)
                   _BmsSwitchRow(
                     label: 'Balance Switch',
                     isActive: state.isBalancing,
@@ -178,12 +192,15 @@ class BmsControlScreen extends StatelessWidget {
   }
 }
 
+// Widget kustom (_BmsSwitchRow) untuk membuat satu baris komponen saklar.
+// Memisahkan kode desain ke dalam widget sendiri membuat kode di atas tidak berantakan
+// dan bisa dipakai berulang kali cukup dengan mengisi parameter label, warna, dll.
 class _BmsSwitchRow extends StatelessWidget {
   const _BmsSwitchRow({
     required this.label,
-    required this.isActive,
-    required this.color,
-    required this.onChanged,
+    required this.isActive, // Apakah posisinya ON (true) atau OFF (false)
+    required this.color,    // Warna tema khusus untuk saklar ini
+    required this.onChanged, // Fungsi yang akan dijalankan ketika saklar diklik
   });
   final String label;
   final bool isActive;
@@ -193,22 +210,26 @@ class _BmsSwitchRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween, // Jauhkan posisi teks dan saklar ke ujung-ujung
       children: [
         Row(
           children: [
+            // Ikon tombol power
             Icon(
               Icons.power_settings_new,
+              // Jika saklar aktif, warnai pakai warna khusus, jika mati kasih warna abu-abu pudar
               color: isActive ? color : Colors.white30,
             ),
             const SizedBox(width: 12),
             Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
           ],
         ),
+        // Switch adalah tombol geser khas HP (ON/OFF).
+        // adaptive berarti tampilannya akan menyesuaikan gaya Android atau gaya iOS secara otomatis.
         Switch.adaptive(
-          value: isActive,
-          activeColor: color,
-          onChanged: onChanged,
+          value: isActive, // Posisi saat ini
+          activeColor: color, // Warna saat aktif
+          onChanged: onChanged, // Fungsi pemicu saat ditekan
         ),
       ],
     );

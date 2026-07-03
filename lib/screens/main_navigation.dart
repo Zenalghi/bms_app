@@ -45,6 +45,8 @@ class _MainNavigationState extends State<MainNavigation> {
   }
 
   // --- FUNGSI UNTUK MENAMPILKAN POPUP OLED ---
+  // Menampilkan sebuah modal (bottom sheet) dari bawah layar yang berisi
+  // daftar menu untuk mengontrol tampilan layar OLED fisik di perangkat keras jarak jauh.
   void _showOledPopup(BuildContext context) {
     final pages = [
       'Main Dashboard',
@@ -152,6 +154,8 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    // StreamBuilder mendengarkan perubahan data BmsState secara real-time.
+    // Jika ada data baru (misal voltase berubah), UI akan otomatis build ulang.
     return StreamBuilder<BmsState>(
       stream: widget.stateStream,
       initialData: BmsState.initial(),
@@ -181,15 +185,19 @@ class _MainNavigationState extends State<MainNavigation> {
             ],
           ),
           body: SafeArea(
+            // PageView digunakan untuk mengatur perpindahan halaman dengan geser (swipe) kiri-kanan
             child: PageView(
               controller: _pageController,
               onPageChanged: (index) {
+                // Ketika halaman digeser, perbarui state index agar icon di bawah ikut berubah
                 setState(() {
                   _selectedIndex = index;
                 });
               },
               children: [
+                // Halaman 1: Metrics (Dashboard Utama BMS)
                 MetricsScreen(state: state, onRefresh: widget.onRefresh),
+                // Halaman 2: Pengaturan BMS (Switch & Parameter)
                 BmsControlScreen(
                   state: state,
                   onBmsSwitchToggle: widget.onBmsSwitchToggle,
@@ -210,6 +218,7 @@ class _MainNavigationState extends State<MainNavigation> {
             onDestinationSelected: (index) {
               setState(() => _selectedIndex = index);
               // MENGGUNAKAN JUMPTOPAGE AGAR PINDAH SECARA INSTAN TANPA LEWAT HALAMAN TENGAH
+              // Ketika icon navigasi bawah di-klik, langsung loncat ke halaman tersebut
               _pageController.jumpToPage(index);
             },
             height: 72,
